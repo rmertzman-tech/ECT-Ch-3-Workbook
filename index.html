@@ -1,548 +1,452 @@
-<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 3 Workbook v1.0 — Field Scan and SAGE Workbook</title>
+  <title>Chapter 3 Workbook v2.0 — Seeing the Field, Seeing Clearly</title>
+  <meta name="description" content="Accessible Chapter 3 workbook rebuilt on the finalized chapter text: SAGE applied to Boisjoly, ought implies can, the real six-question Field Scan, and the process trail.">
   <style>
     :root {
-      --bg: #f7f5ef;
-      --panel: #ffffff;
-      --ink: #24211c;
-      --muted: #625c52;
-      --line: #ded7ca;
-      --accent: #5e6f52;
-      --accent-dark: #34442f;
-      --accent-soft: #e8ede3;
-      --warn: #7a4f00;
-      --warn-bg: #fff5df;
-      --good-bg: #edf7ec;
-      --shadow: 0 12px 28px rgba(45, 39, 30, 0.10);
-      --radius: 18px;
+      --bg:#f7f5ef; --panel:#ffffff; --ink:#24211c; --muted:#625c52; --line:#ded7ca;
+      --accent:#5e6f52; --accent-dark:#34442f; --accent-soft:#e8ede3;
+      --danger:#7a3b2e; --good-bg:#edf7ec; --shadow:0 12px 28px rgba(45,39,30,0.10); --radius:18px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: linear-gradient(180deg, #f7f5ef 0%, #ebe4d6 100%);
-      line-height: 1.55;
-    }
-    header {
-      background: radial-gradient(circle at top left, #eef3e9, #d9e0d2 55%, #c9d1bf 100%);
-      border-bottom-color: #b8c3ad;
-      border-bottom-style: solid;
-      border-bottom-width: 1px;
-      padding: 28px 18px;
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; }
-    .hero { display: grid; grid-template-columns: 1.6fr 0.9fr; gap: 20px; align-items: stretch; }
-    .hero-card, .side-card, section {
-      background: rgba(255,255,255,0.92);
-      border-color: var(--line);
-      border-style: solid;
-      border-width: 1px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .hero-card { padding: 26px; }
-    .side-card { padding: 20px; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 800; color: var(--accent-dark); }
-    h1 { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; }
-    h2 { margin-top: 0; color: var(--accent-dark); font-size: 1.55rem; }
-    h3 { color: var(--accent-dark); margin-bottom: 8px; }
-    p { margin-top: 0; }
-    .tagline { font-size: 1.15rem; color: #373228; max-width: 820px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      border-color: #bac8b3; border-style: solid; border-width: 1px;
-      border-radius: 999px; padding: 6px 10px; background: #f7fbf4;
-      font-size: .88rem; color: #31402e; font-weight: 650;
-    }
-    .grid { display: grid; grid-template-columns: 260px 1fr; gap: 18px; margin-top: 18px; }
-    nav { position: sticky; top: 12px; align-self: start; }
-    .progress-box {
-      background: var(--panel); border-color: var(--line); border-style: solid; border-width: 1px;
-      border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
-    }
-    .bar { height: 12px; background: #e5dfd2; border-radius: 999px; overflow: hidden; margin: 8px 0 8px; }
-    .bar > div { height: 100%; width: 0%; background: var(--accent); transition-property: width; transition-duration: 200ms; transition-timing-function: ease; }
-    .toc { list-style: none; padding: 0; margin: 10px 0 0; }
-    .toc li { margin: 6px 0; }
-    .toc a { color: var(--accent-dark); text-decoration: none; font-weight: 700; font-size: .93rem; }
-    .toc a:hover, .toc a:focus { text-decoration: underline; }
-    main { display: grid; gap: 18px; }
-    section { padding: 22px; }
-    .section-kicker { color: var(--muted); font-weight: 750; margin-bottom: 6px; }
-    .callout {
-      background: var(--accent-soft); border-left-color: var(--accent); border-left-style: solid; border-left-width: 5px;
-      padding: 14px 16px; border-radius: 12px; margin: 14px 0;
-    }
-    .warning {
-      background: var(--warn-bg); border-left-color: var(--warn); border-left-style: solid; border-left-width: 5px;
-      padding: 14px 16px; border-radius: 12px; margin: 14px 0;
-    }
-    .success {
-      background: var(--good-bg); border-left-color: #4d7e46; border-left-style: solid; border-left-width: 5px;
-      padding: 14px 16px; border-radius: 12px; margin: 14px 0;
-    }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    label { display: block; font-weight: 800; margin: 14px 0 6px; color: #2f2a24; }
-    .hint { color: var(--muted); font-size: .92rem; margin-top: -3px; }
-    input[type="text"], select, textarea {
-      width: 100%; font: inherit; color: var(--ink); background: #fffdf8;
-      border-color: #bfb7a8; border-style: solid; border-width: 1px;
-      border-radius: 12px; padding: 10px 12px;
-    }
-    textarea { min-height: 94px; resize: vertical; }
-    input[type="text"]:focus, select:focus, textarea:focus, button:focus {
-      outline-color: #455f3e; outline-style: solid; outline-width: 3px; outline-offset: 2px;
-    }
-    .required-mark { color: #7a2600; }
-    .checkline { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
-    .checkline input { margin-top: 5px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    button, .buttonlike {
-      appearance: none; border-color: var(--accent-dark); border-style: solid; border-width: 1px;
-      background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 999px;
-      font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block;
-    }
-    button.secondary { background: #fffdf8; color: var(--accent-dark); }
-    button.danger { background: #7a3b2e; border-color: #5d2a20; }
-    button:hover { filter: brightness(0.97); }
-    .small { font-size: .9rem; color: var(--muted); }
-    .casebox {
-      border-color: #d5cdbc; border-style: solid; border-width: 1px; border-radius: 14px;
-      background: #fffaf0; padding: 16px; margin: 12px 0;
-    }
-    .mini-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-    .mini-table th, .mini-table td { border-color: #ddd5c6; border-style: solid; border-width: 1px; padding: 10px; text-align: left; vertical-align: top; }
-    .mini-table th { background: #f1ecdf; }
-    #outputText { min-height: 360px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9rem; }
-    footer { padding: 24px 18px 40px; color: var(--muted); text-align: center; }
-    @media (max-width: 860px) {
-      .hero, .grid, .two, .three { grid-template-columns: 1fr; }
-      nav { position: static; }
-    }
-    @media print {
-      nav, .buttons, header .side-card { display: none; }
-      body { background: #fff; }
-      section, .hero-card { box-shadow: none; }
-      .grid, .hero { display: block; }
-    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:linear-gradient(180deg,#f7f5ef 0%,#ebe4d6 100%); line-height:1.55; }
+    header { background:radial-gradient(circle at top left,#eef3e9,#d9e0d2 55%,#c9d1bf 100%); border-bottom:1px solid #b8c3ad; padding:28px 18px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    .hero { display:grid; grid-template-columns:1.6fr 0.9fr; gap:20px; align-items:stretch; }
+    .hero-card, .side-card, section { background:rgba(255,255,255,0.92); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .hero-card { padding:26px; } .side-card { padding:20px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; font-weight:800; color:var(--accent-dark); }
+    h1 { margin:8px 0 10px; font-size:clamp(2rem,4vw,3.5rem); line-height:1.05; }
+    h2 { margin-top:0; color:var(--accent-dark); font-size:1.55rem; }
+    h3 { color:var(--accent-dark); margin-bottom:8px; }
+    p { margin-top:0; }
+    .tagline { font-size:1.15rem; color:#373228; max-width:820px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .pill { display:inline-flex; align-items:center; gap:6px; border:1px solid #bac8b3; border-radius:999px; padding:6px 10px; background:#f7fbf4; font-size:.88rem; color:#31402e; font-weight:650; }
+    .grid { display:grid; grid-template-columns:260px 1fr; gap:18px; margin-top:18px; }
+    nav { position:sticky; top:12px; align-self:start; }
+    .progress-box { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; }
+    .bar { height:12px; background:#e5dfd2; border-radius:999px; overflow:hidden; margin:8px 0; }
+    .bar > div { height:100%; width:0%; background:var(--accent); transition:width 200ms ease; }
+    .toc { list-style:none; padding:0; margin:10px 0 0; }
+    .toc li { margin:6px 0; }
+    .toc a { color:var(--accent-dark); text-decoration:none; font-weight:700; font-size:.93rem; }
+    .toc a:hover, .toc a:focus { text-decoration:underline; }
+    main { display:grid; gap:18px; }
+    section { padding:22px; }
+    .section-kicker { color:var(--muted); font-weight:750; margin-bottom:6px; }
+    .callout, .warning, .success, .casebox { border-style:solid; border-width:1px; border-radius:14px; padding:16px; margin:14px 0; }
+    .callout { background:var(--accent-soft); border-left:5px solid var(--accent); border-color:var(--line); }
+    .warning { background:#fff5df; border-left:5px solid #7a4f00; border-color:#e9d6a6; }
+    .success { background:var(--good-bg); border-left:5px solid #4d7e46; border-color:#c9e0c4; }
+    .casebox { background:#fffaf0; border-color:#d5cdbc; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; font-weight:800; margin:14px 0 6px; color:#2f2a24; }
+    .hint { color:var(--muted); font-size:.92rem; margin-top:-3px; }
+    textarea, select { width:100%; font:inherit; color:var(--ink); background:#fffdf8; border:1px solid #bfb7a8; border-radius:12px; padding:10px 12px; }
+    textarea { min-height:94px; resize:vertical; }
+    textarea:focus, select:focus, button:focus { outline:3px solid #455f3e; outline-offset:2px; }
+    textarea[aria-invalid="true"], select[aria-invalid="true"] { border-color:var(--danger); background:#fff7f5; }
+    .checkline { display:flex; gap:10px; align-items:flex-start; margin:12px 0; padding:12px; background:#f7fbf4; border:1px solid #bac8b3; border-radius:12px; }
+    .checkline input { margin-top:5px; }
+    .zero-credit { display:block; margin-top:4px; color:var(--muted); font-weight:500; font-size:.88rem; }
+    .buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+    button { border:1px solid var(--accent-dark); border-radius:999px; background:var(--accent); color:#fff; padding:10px 14px; font:inherit; font-weight:800; cursor:pointer; }
+    button.secondary { background:#fffdf8; color:var(--accent-dark); }
+    button.danger { background:var(--danger); border-color:#5d2a20; }
+    button:hover { filter:brightness(0.97); }
+    .small { font-size:.9rem; color:var(--muted); }
+    .stop-box { background:#fff0ee; border:2px solid var(--danger); border-radius:14px; padding:14px 16px; margin:14px 0; }
+    .stop-box strong.stop-label { color:var(--danger); text-transform:uppercase; letter-spacing:.04em; font-size:.85rem; }
+    .error-inline { display:none; margin-top:6px; color:var(--danger); font-weight:700; font-size:.92rem; }
+    .error-summary { display:none; background:#fff5f3; border:2px solid var(--danger); border-radius:14px; padding:14px 16px; margin:14px 0; }
+    .error-summary h3 { color:var(--danger); margin-bottom:6px; }
+    #outputText { min-height:340px; font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem; }
+    footer { padding:24px 18px 40px; color:var(--muted); text-align:center; }
+    @media (max-width:860px) { .hero,.grid,.two { grid-template-columns:1fr; } nav { position:static; } }
+    @media print { nav, .buttons, header .side-card { display:none; } body{background:#fff;} section,.hero-card{box-shadow:none;} .grid,.hero{display:block;} }
   </style>
 </head>
 <body>
 <header>
   <div class="wrap hero">
     <div class="hero-card">
-      <div class="eyebrow">Ethics and Critical Thinking · Classroom Version 1.0</div>
-      <h1>Chapter 3 Workbook v1.0</h1>
-      <p class="tagline"><strong>Field Scan and SAGE Workbook</strong>: scanning situations, fields, threads, cross-effects, capacity, and repair routes under real conditions.</p>
+      <div class="eyebrow">Ethics and Critical Thinking · Chapter 3 Workbook · v2.0</div>
+      <h1>Seeing the Field, Seeing Clearly</h1>
+      <p class="tagline"><strong>SAGE applied to Boisjoly's full case, ought implies can, and the six-question Field Scan</strong> — with a genuine process trail.</p>
       <div class="pill-row">
-        <span class="pill">Chapter move: Scan the field</span>
-        <span class="pill">Case: The Missing Assignments</span>
-        <span class="pill">Estimated time: 25–35 minutes</span>
+        <span class="pill">Tool: SAGE</span>
+        <span class="pill">Tool: Field Scan</span>
+        <span class="pill">Case: Boisjoly, in full</span>
+        <span class="pill">Estimated time: 30–40 minutes</span>
       </div>
     </div>
-    <aside class="side-card" aria-label="Workbook goals">
+    <aside class="side-card">
       <h2>What this workbook does</h2>
-      <p><strong>Ethics skill:</strong> Judge responsibility under real conditions without turning conditions into excuses.</p>
-      <p><strong>Critical-thinking skill:</strong> Use Field Scan and SAGE to move from a narrow map to a responsible next step.</p>
-      <p><strong>Output:</strong> A Chapter 3 Workbook Output Card for Canvas or class use.</p>
+      <p><strong>Ethics skill:</strong> Tell a person who reasoned poorly apart from a person whose conditions made careful reasoning unavailable.</p>
+      <p><strong>Critical-thinking skill:</strong> Move from noticing a problem to actually doing something about it, without skipping a step.</p>
+      <p><strong>Output:</strong> A Chapter 3 Workbook Output Card.</p>
     </aside>
   </div>
 </header>
-
 <div class="wrap grid">
   <nav aria-label="Workbook progress">
     <div class="progress-box">
       <strong>Progress</strong>
       <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
-      <div id="progressText" class="small">0% complete</div>
+      <div id="progressText" class="small">0 of 17 required responses completed.</div>
       <ol class="toc">
         <li><a href="#arrive">1. Arrive</a></li>
-        <li><a href="#case">2. Read the Case</a></li>
-        <li><a href="#situation-field">3. Situation vs Field</a></li>
-        <li><a href="#threads">4. Threads and Cross-Effects</a></li>
-        <li><a href="#capacity">5. Capacity and Support</a></li>
-        <li><a href="#sage">6. SAGE</a></li>
-        <li><a href="#limits">7. Responsibility and Limits</a></li>
-        <li><a href="#repair">8. Repair Route</a></li>
-        <li><a href="#output">9. Output Card</a></li>
+        <li><a href="#see">2. See — Boisjoly, in Full</a></li>
+        <li><a href="#analyze">3. Analyze — Kant, Tested</a></li>
+        <li><a href="#generate">4. Generate</a></li>
+        <li><a href="#engage">5. Engage, Twice</a></li>
+        <li><a href="#ought">6. Ought Implies Can</a></li>
+        <li><a href="#before">7. Before You Reason It Through</a></li>
+        <li><a href="#fieldscan">8. The Field Scan</a></li>
+        <li><a href="#after">9. After Working Through It</a></li>
+        <li><a href="#revision">10. The Revision Check</a></li>
+        <li><a href="#output">11. Output Card</a></li>
       </ol>
       <div class="buttons">
-        <button type="button" class="secondary" id="saveBtn">Save draft</button>
-        <button type="button" class="danger" id="clearBtn">Clear saved draft</button>
+        <button type="button" class="secondary" id="downloadWorksheet">Download worksheet</button>
+        <button type="button" class="secondary" id="saveBtn">Save now</button>
+        <button type="button" class="danger" id="clearBtn">Clear my responses</button>
       </div>
-      <p class="small">Saved in this browser only. No network connection or account is used.</p>
+      <p class="small">Saved in this browser only.</p>
     </div>
   </nav>
-
   <main>
     <section id="arrive">
       <div class="section-kicker">1 · Arrive</div>
       <h2>Before you begin</h2>
-      <p>Chapter 3 teaches the course’s third move: <strong>scan the field</strong>. A situation may look simple at first, but real responsibility often depends on connected conditions, pressures, supports, and repair routes.</p>
-      <div class="warning">
-        <strong>Privacy-first option:</strong> You may use the provided case, a fictional example, a public example, a historical example, a composite example, or a low-stakes personal example. Do not disclose private, identifying, or sensitive information.
-      </div>
-      <div class="callout">
-        <strong>Key idea:</strong> Conditions do not erase responsibility. But conditions shape what responsible action is possible. In Chapter 3 language, <strong>the can can change</strong>.
-      </div>
-      <label for="studentName">Optional name or initials</label>
-      <input id="studentName" name="studentName" type="text" data-field="studentName" autocomplete="off">
+      <p>SAGE stands for See, Analyze, Generate, Engage — a method for moving from noticing a problem to actually doing something about it, without skipping a step. You'll walk through all four using Boisjoly's real, full case, then turn the Field Scan on your own life.</p>
+      <div class="warning"><strong>Privacy:</strong> the Field Scan section asks about your own life. You may use a real field of your own, or keep your answers general and low-stakes. Do not disclose anything you don't want to submit.</div>
       <div class="checkline">
-        <input id="privacyAck" type="checkbox" data-required="true" data-field="privacyAck">
-        <label for="privacyAck">I understand that I may use the provided case or another appropriate example, and I should not disclose private, identifying, or sensitive information. <span class="required-mark">*</span></label>
+        <input type="checkbox" id="privacyAck" data-required="true" aria-describedby="privacyAck_error">
+        <label for="privacyAck">I understand this workbook is for practicing the chapter's skills, not for disclosing private information.</label>
       </div>
+      <p class="error-inline" id="privacyAck_error">Please check this box before continuing.</p>
     </section>
 
-    <section id="case">
-      <div class="section-kicker">2 · Read the Case</div>
-      <h2>The Missing Assignments</h2>
+    <section id="see">
+      <div class="section-kicker">2 · See — Boisjoly, in Full</div>
+      <h2>Situational and structural seeing, across a year</h2>
       <div class="casebox">
-Luis has missed several assignments in an online class. Some classmates say, “He just does not care.” The instructor notices that Luis has not logged in regularly, has not replied to two messages, has low quiz scores, and has missing writing assignments. At first, the situation looks like a simple failure of effort.<br><br>
-Later, the instructor learns more. Luis works late shifts. He helps care for a younger sibling. His internet is unreliable. He has been sleeping in different places after a family conflict. He is embarrassed and does not want to explain his situation.<br><br>
-The missing assignments are still a problem. But the field has changed — or more accurately, the field was always there. Now someone is finally seeing it.
-</div>
-      <label for="caseChoice">What example will you use? <span class="required-mark">*</span></label>
-      <select id="caseChoice" data-required="true" data-field="caseChoice">
-        <option value="">Choose one…</option>
-        <option>The Missing Assignments</option>
-        <option>Fictional or composite case</option>
-        <option>Public or historical case</option>
-        <option>Low-stakes personal example</option>
-      </select>
-      <label for="caseTitle">Optional case title</label>
-      <input id="caseTitle" type="text" data-field="caseTitle" placeholder="Example: The Missing Assignments">
-      <label for="firstMap">What is the first map or quick reading of the case? <span class="required-mark">*</span></label>
-      <p class="hint">Example: “Luis does not care about the class.”</p>
-      <textarea id="firstMap" data-required="true" data-field="firstMap"></textarea>
-      <label for="ethicalConcern">What is ethically concerning about the situation? <span class="required-mark">*</span></label>
-      <p class="hint">Name the real problem without pretending you already know the whole field.</p>
-      <textarea id="ethicalConcern" data-required="true" data-field="ethicalConcern"></textarea>
-    </section>
-
-    <section id="situation-field">
-      <div class="section-kicker">3 · Situation vs Field</div>
-      <h2>Distinguish the immediate situation from the wider field</h2>
-      <table class="mini-table" aria-label="Situation versus field distinction">
-        <tr><th>Situation</th><th>Field</th></tr>
-        <tr><td>The immediate problem, event, or case asking for attention.</td><td>The connected life-domain where pressures, supports, responsibilities, relationships, and choices cluster.</td></tr>
-      </table>
-      <label for="situation">Name the immediate situation. <span class="required-mark">*</span></label>
-      <textarea id="situation" data-required="true" data-field="situation"></textarea>
-      <label for="field">Name the wider field. <span class="required-mark">*</span></label>
-      <p class="hint">Include connected domains such as school, work, family, technology, health, transportation, safety, money, trust, authority, or support.</p>
-      <textarea id="field" data-required="true" data-field="field"></textarea>
-    </section>
-
-    <section id="threads">
-      <div class="section-kicker">4 · Threads and Cross-Effects</div>
-      <h2>Make the field workable</h2>
-      <div class="callout">
-        <strong>Thread:</strong> one connected issue, pressure, responsibility, relationship, or risk inside a field.<br>
-        <strong>Cross-effect:</strong> what happens when one thread affects another thread.
+        <p><strong>January 1985:</strong> A shuttle launched at 53°F, the coldest yet attempted. The recovered booster showed the worst O-ring damage on record.</p>
+        <p><strong>July 31, 1985:</strong> Boisjoly wrote to Thiokol's VP of Engineering, warning of "loss of a flight along with all the lives of its crew." The memo was filed. Nothing changed.</p>
+        <p><strong>January 27, 1986:</strong> The forecast for the next morning was 26–29°F — over 20 degrees colder than the flight that already showed the worst damage on record.</p>
       </div>
-      <label for="threadsList">List at least three threads inside the field. <span class="required-mark">*</span></label>
-      <p class="hint">Example: late work shifts, caregiving, unreliable internet, unstable housing, embarrassment, missed assignments.</p>
-      <textarea id="threadsList" data-required="true" data-field="threadsList"></textarea>
-      <label for="crossEffect">Describe one cross-effect. <span class="required-mark">*</span></label>
-      <p class="hint">Example: unreliable internet affects access; missing work increases shame; shame makes communication less likely.</p>
-      <textarea id="crossEffect" data-required="true" data-field="crossEffect"></textarea>
+      <label for="see_pattern">Prompt 2.1 — What did seeing clearly require here?</label>
+      <p class="hint">Boisjoly saw the danger accumulate for six months before the night everyone remembers. What does that tell you about what "seeing" actually means in this method?</p>
+      <textarea id="see_pattern" data-required="true" aria-describedby="see_pattern_error"></textarea>
+      <p class="error-inline" id="see_pattern_error">This still needs a response.</p>
     </section>
 
-    <section id="capacity">
-      <div class="section-kicker">5 · Capacity and Support</div>
-      <h2>The can can change</h2>
-      <p>A person may have a responsibility but lack some of the conditions needed to meet it well. That does not automatically erase responsibility. It changes what repair may require.</p>
-      <label for="capacityBarrier">What condition reduces or constrains capacity in this case? <span class="required-mark">*</span></label>
-      <textarea id="capacityBarrier" data-required="true" data-field="capacityBarrier"></textarea>
-      <label for="capacitySupport">What support, tool, route, or condition would make responsible action more possible? <span class="required-mark">*</span></label>
-      <textarea id="capacitySupport" data-required="true" data-field="capacitySupport"></textarea>
+    <section id="analyze">
+      <div class="section-kicker">3 · Analyze — Kant, Tested</div>
+      <h2>"Take off your engineering hat"</h2>
+      <div class="casebox">
+        <p>Thiokol management told the engineers to "take off your engineering hat and put on your management hat." In Kant's terms: they were asking Boisjoly to treat his own honest judgment — and the astronauts his judgment protected — as a means to an organizational end, keeping the schedule.</p>
+      </div>
+      <label for="analyze_kant">Prompt 3.1 — Apply Kant's rule directly</label>
+      <p class="hint">Why does Kant's Humanity Formula say this specific request should never have been made?</p>
+      <textarea id="analyze_kant" data-required="true" aria-describedby="analyze_kant_error"></textarea>
+      <p class="error-inline" id="analyze_kant_error">This still needs a response.</p>
     </section>
 
-    <section id="sage">
-      <div class="section-kicker">6 · SAGE</div>
-      <h2>Move from seeing to responsible action</h2>
-      <p><strong>SAGE</strong> means <strong>See, Analyze, Generate, Engage</strong>. Field Scan helps you see the connected field. SAGE helps you move toward a responsible next step.</p>
+    <section id="generate">
+      <div class="section-kicker">4 · Generate</div>
+      <h2>More than one option, on that same night</h2>
+      <p>Real options existed for someone in Boisjoly's position that night: escalate further up the chain, refuse to sign off personally, request a formal dissent be recorded, go outside the organization entirely.</p>
+      <label for="generate_options">Prompt 4.1 — Why does generating more than one option matter?</label>
+      <p class="hint">Not which option is best — why does the habit of generating several, rather than stopping at the first, matter on its own?</p>
+      <textarea id="generate_options" data-required="true" aria-describedby="generate_options_error"></textarea>
+      <p class="error-inline" id="generate_options_error">This still needs a response.</p>
+    </section>
+
+    <section id="engage">
+      <div class="section-kicker">5 · Engage, Twice</div>
+      <h2>The recommendation, and the testimony</h2>
+      <div class="casebox">
+        <p>The Challenger disaster happened the next morning, January 28, 1986. But Boisjoly's Engage was not finished. Months later, called to testify before the Rogers Commission, he told the truth about what every engineer had agreed the night before — at real professional cost. He was sidelined afterward and eventually left the company.</p>
+      </div>
+      <label for="engage_second">Prompt 5.1 — Why was the second act of Engage the harder one?</label>
+      <p class="hint">The recommendation was made under pressure, with something real still to prevent. What made the testimony, months later, a genuinely harder act of Engage?</p>
+      <textarea id="engage_second" data-required="true" aria-describedby="engage_second_error"></textarea>
+      <p class="error-inline" id="engage_second_error">This still needs a response.</p>
+    </section>
+
+    <section id="ought">
+      <div class="section-kicker">6 · Ought Implies Can</div>
+      <h2>When the conditions for SAGE are not there</h2>
+      <div class="casebox">
+        <p>A national survey of nearly 500 critical care nurses working through the COVID-19 pandemic found more than two-thirds experienced a shortage of protective equipment, nearly 45% reported moderate to severe depression, and 47% were at risk for PTSD — a higher rate than measured in some studies of combat veterans. Nussbaum: "The question of what a person is able to do and to be is... always also a question about the conditions the person inhabits."</p>
+      </div>
+      <label for="ought_implies">Prompt 6.1 — Why isn't this a failure of SAGE as a method?</label>
+      <p class="hint">A nurse in this situation cannot fairly be expected to run a complete SAGE analysis in every impossible moment. Why not, and what does that mean for how you judge her?</p>
+      <textarea id="ought_implies" data-required="true" aria-describedby="ought_implies_error"></textarea>
+      <p class="error-inline" id="ought_implies_error">This still needs a response.</p>
+    </section>
+
+    <section id="before">
+      <div class="section-kicker">7 · Before You Reason It Through</div>
+      <h2>Your own field, first reaction</h2>
+      <div class="stop-box">
+        <p><strong class="stop-label">Stop — write before continuing</strong></p>
+        <p>Which area of your life — work or school, family, money, health, meaning, or community — feels most under pressure right now? Before you run the Field Scan, write your gut sense of why, in a few sentences. Don't organize it yet. Once you move on, don't come back and revise this.</p>
+      </div>
+      <label for="field_first">Prompt 7.1 — Your field and first reaction</label>
+      <textarea id="field_first" data-required="true" aria-describedby="field_first_error"></textarea>
+      <p class="error-inline" id="field_first_error">This still needs a response.</p>
+    </section>
+
+    <section id="fieldscan">
+      <div class="section-kicker">8 · The Field Scan</div>
+      <h2>Six questions, for the field you named</h2>
+      <label for="fs1">1. What does this field actually reward?</label>
+      <p class="hint">Not what it claims to value — what does it actually recognize and reward in practice?</p>
+      <textarea id="fs1" data-required="true" aria-describedby="fs1_error"></textarea>
+      <p class="error-inline" id="fs1_error">This still needs a response.</p>
+
+      <label for="fs2">2. What does it punish or make costly?</label>
+      <textarea id="fs2" data-required="true" aria-describedby="fs2_error"></textarea>
+      <p class="error-inline" id="fs2_error">This still needs a response.</p>
+
+      <label for="fs3">3. Where does your effort actually go?</label>
+      <p class="hint">Does it reach something real, or get absorbed into compliance or appearance?</p>
+      <textarea id="fs3" data-required="true" aria-describedby="fs3_error"></textarea>
+      <p class="error-inline" id="fs3_error">This still needs a response.</p>
+
+      <label for="fs4">4. Who or what sustains you here? (Name a real BioBond source.)</label>
+      <textarea id="fs4" data-required="true" aria-describedby="fs4_error"></textarea>
+      <p class="error-inline" id="fs4_error">This still needs a response.</p>
+
+      <label for="fs5">5. What is your suppression gap in this field?</label>
       <div class="two">
         <div>
-          <label for="sageSee">See: What is happening? <span class="required-mark">*</span></label>
-          <textarea id="sageSee" data-required="true" data-field="sageSee"></textarea>
+          <select id="fs5_rating" data-required="true" aria-describedby="fs5_rating_error">
+            <option value="">Rate 1–10</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+          <p class="error-inline" id="fs5_rating_error">Please choose a number.</p>
         </div>
         <div>
-          <label for="sageAnalyze">Analyze: What matters ethically and practically? <span class="required-mark">*</span></label>
-          <textarea id="sageAnalyze" data-required="true" data-field="sageAnalyze"></textarea>
+          <textarea id="fs5_explain" data-required="true" placeholder="One sentence on what produces that number." aria-describedby="fs5_explain_error"></textarea>
+          <p class="error-inline" id="fs5_explain_error">This still needs a response.</p>
         </div>
       </div>
-      <div class="two">
-        <div>
-          <label for="sageGenerate">Generate: What possible responses or repair routes exist? <span class="required-mark">*</span></label>
-          <textarea id="sageGenerate" data-required="true" data-field="sageGenerate"></textarea>
-        </div>
-        <div>
-          <label for="sageEngage">Engage: What responsible next step should be taken? <span class="required-mark">*</span></label>
-          <textarea id="sageEngage" data-required="true" data-field="sageEngage"></textarea>
-        </div>
-      </div>
+
+      <label for="fs6">6. What is one next move?</label>
+      <p class="hint">Not the perfect solution — the next small, real, reversible step.</p>
+      <textarea id="fs6" data-required="true" aria-describedby="fs6_error"></textarea>
+      <p class="error-inline" id="fs6_error">This still needs a response.</p>
     </section>
 
-    <section id="limits">
-      <div class="section-kicker">7 · Responsibility and Limits</div>
-      <h2>Avoid both mistakes</h2>
-      <div class="two">
-        <div class="warning"><strong>Mistake 1:</strong> Blame without field — judging only from the immediate situation.</div>
-        <div class="warning"><strong>Mistake 2:</strong> Field without responsibility — treating conditions as if they erase all agency.</div>
+    <section id="after">
+      <div class="section-kicker">9 · After Working Through It</div>
+      <h2>Your final answer</h2>
+      <div class="stop-box">
+        <p><strong class="stop-label">Stop — write before continuing</strong></p>
+        <p>Having run the full Field Scan, has your understanding of why this field feels so pressured changed? Is the pressure coming from where you first assumed, or somewhere else?</p>
       </div>
-      <label for="responsibilityRemains">Where does responsibility still remain? <span class="required-mark">*</span></label>
-      <textarea id="responsibilityRemains" data-required="true" data-field="responsibilityRemains"></textarea>
-      <label for="cannotConclude">What still cannot be concluded from the information available? <span class="required-mark">*</span></label>
-      <textarea id="cannotConclude" data-required="true" data-field="cannotConclude"></textarea>
+      <label for="field_final">Prompt 9.1 — Your final answer</label>
+      <textarea id="field_final" data-required="true" aria-describedby="field_final_error"></textarea>
+      <p class="error-inline" id="field_final_error">This still needs a response.</p>
     </section>
 
-    <section id="repair">
-      <div class="section-kicker">8 · Repair Route</div>
-      <h2>Propose a realistic route to repair</h2>
-      <p>A repair route is a possible path from recognition of a problem to responsible action or correction. For Chapter 3, a good repair route usually combines <strong>accountability</strong> and <strong>support</strong>.</p>
-      <label for="repairRoute">What repair route could move from problem to responsible action? <span class="required-mark">*</span></label>
-      <textarea id="repairRoute" data-required="true" data-field="repairRoute"></textarea>
-      <label for="smallNextStep">What is one small but real next step? <span class="required-mark">*</span></label>
-      <textarea id="smallNextStep" data-required="true" data-field="smallNextStep"></textarea>
+    <section id="revision">
+      <div class="section-kicker">10 · The Revision Check</div>
+      <h2>What actually changed?</h2>
+      <label for="revision_check">Prompt 10.1 — Compare your first reaction to your final answer</label>
+      <p class="hint">Name one specific, concrete thing that changed. If nothing changed, say so honestly and explain why your first reaction already held up under the full Field Scan.</p>
+      <textarea id="revision_check" data-required="true" aria-describedby="revision_check_error"></textarea>
+      <p class="error-inline" id="revision_check_error">This still needs a response.</p>
+      <div class="checkline">
+        <input type="checkbox" id="journalRef">
+        <div><label for="journalRef">Optional: I explored this further in my Personal Ethics Journal.</label>
+        <span class="zero-credit">No description needed. This box is never worth points, in either direction.</span></div>
+      </div>
     </section>
 
     <section id="output">
-      <div class="section-kicker">9 · Output Card</div>
+      <div class="section-kicker">11 · Output Card</div>
       <h2>Chapter 3 Workbook Output Card</h2>
-      <p>Generate your Output Card after completing the required fields. You can copy it into Canvas, download it as a text file, or download a blank worksheet for offline use.</p>
+      <div class="error-summary" id="errorSummary" tabindex="-1">
+        <h3>Please complete these items before creating the Output Card</h3>
+        <ul id="errorList"></ul>
+      </div>
       <div class="buttons">
         <button type="button" id="generateBtn">Generate Output Card</button>
         <button type="button" class="secondary" id="copyBtn">Copy Output Card</button>
         <button type="button" class="secondary" id="downloadBtn">Download Output Card</button>
-        <button type="button" class="secondary" id="worksheetBtn">Download Blank Worksheet</button>
-        <button type="button" class="secondary" onclick="window.print()">Print / Save PDF</button>
       </div>
       <label for="outputText">Output Card</label>
       <textarea id="outputText" readonly></textarea>
-      <div id="completeMsg" class="success" hidden>You have completed the Chapter 3 Field Scan and SAGE Workbook. You practiced seeing a situation inside a wider field, identifying threads and cross-effects, testing capacity, and proposing a repair route.</div>
+      <div id="completeMsg" class="success" hidden>You've completed the Chapter 3 workbook — SAGE applied to a real case in full, and a full Field Scan on your own life, with an honest process trail throughout.</div>
     </section>
   </main>
 </div>
-
-<footer>
-  Chapter 3 Workbook v1.0 · Ethics and Critical Thinking · Classroom Version · Local-only HTML
-</footer>
-
+<footer>Chapter 3 Workbook v2.0 · Ethics and Critical Thinking · Local-only HTML, no data leaves this page.</footer>
 <script>
 (function() {
   'use strict';
-  const STORAGE_KEY = 'ebb_ch3_field_scan_sage_workbook_v1';
-  const fields = Array.from(document.querySelectorAll('[data-field]'));
+  const STORAGE_KEY = 'ch3_workbook_v2_field_scan_sage';
   const requiredFields = Array.from(document.querySelectorAll('[data-required="true"]'));
+  const allFields = Array.from(document.querySelectorAll('textarea, select, input[type="checkbox"]'));
   const barFill = document.getElementById('barFill');
   const progressText = document.getElementById('progressText');
   const outputText = document.getElementById('outputText');
   const completeMsg = document.getElementById('completeMsg');
+  const errorSummary = document.getElementById('errorSummary');
+  const errorList = document.getElementById('errorList');
+  const journalRef = document.getElementById('journalRef');
 
-  function valueOf(el) {
-    if (el.type === 'checkbox') return el.checked;
-    return (el.value || '').trim();
-  }
-
-  function isFilled(el) {
-    if (el.type === 'checkbox') return el.checked;
-    return (el.value || '').trim().length > 0;
-  }
+  function isFilled(el) { if (el.type === 'checkbox') return el.checked; return (el.value || '').trim().length > 0; }
+  function valueOf(id) { const el = document.getElementById(id); if (!el) return ''; return el.type === 'checkbox' ? (el.checked ? 'Yes' : 'No') : (el.value || '').trim(); }
+  function labelFor(id) { const l = document.querySelector('label[for="'+id+'"]'); return l ? l.textContent.replace(/\s+/g,' ').trim() : id; }
 
   function collect() {
     const data = {};
-    fields.forEach(el => {
-      data[el.dataset.field] = valueOf(el);
-    });
+    allFields.forEach(el => { data[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
     data.savedAt = new Date().toISOString();
     return data;
   }
-
-  function apply(data) {
-    fields.forEach(el => {
-      const v = data[el.dataset.field];
-      if (typeof v === 'undefined') return;
-      if (el.type === 'checkbox') el.checked = Boolean(v);
-      else el.value = v;
-    });
-    updateProgress();
-  }
-
-  function saveDraft() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(collect()));
-    } catch (err) {
-      console.warn('Could not save draft', err);
-    }
-  }
-
+  function saveDraft() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collect())); } catch(e) { console.warn('Could not save draft', e); } }
   function loadDraft() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) apply(JSON.parse(raw));
-    } catch (err) {
-      console.warn('Could not load draft', err);
-    }
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      allFields.forEach(el => {
+        if (!(el.id in data)) return;
+        if (el.type === 'checkbox') el.checked = Boolean(data[el.id]);
+        else el.value = data[el.id];
+      });
+    } catch(e) { console.warn('Could not load draft', e); }
   }
-
-  function clearDraft() {
-    if (!confirm('Clear this saved Chapter 3 draft from this browser?')) return;
-    localStorage.removeItem(STORAGE_KEY);
-    fields.forEach(el => {
-      if (el.type === 'checkbox') el.checked = false;
-      else el.value = '';
-    });
-    outputText.value = '';
-    completeMsg.hidden = true;
-    updateProgress();
-  }
-
   function updateProgress() {
     const done = requiredFields.filter(isFilled).length;
     const total = requiredFields.length;
-    const pct = total ? Math.round((done / total) * 100) : 0;
+    const pct = total ? Math.round((done/total)*100) : 0;
     barFill.style.width = pct + '%';
-    progressText.textContent = pct + '% complete (' + done + ' of ' + total + ' required responses)';
-    return { done, total, pct };
+    progressText.textContent = done + ' of ' + total + ' required responses completed.';
+    return { done, total };
   }
-
-  function line(label, value) {
-    return label + '\n' + (value || '[not completed]') + '\n';
+  function clearErrors() {
+    errorList.innerHTML = ''; errorSummary.style.display = 'none';
+    requiredFields.forEach(el => { el.setAttribute('aria-invalid','false'); const e=document.getElementById(el.id+'_error'); if(e) e.style.display='none'; });
   }
-
+  function validate() {
+    clearErrors();
+    const missing = requiredFields.filter(el => !isFilled(el));
+    if (missing.length) {
+      missing.forEach(el => {
+        el.setAttribute('aria-invalid','true');
+        const e = document.getElementById(el.id+'_error'); if(e) e.style.display='block';
+        const li = document.createElement('li'); const a = document.createElement('a');
+        a.href = '#' + el.id; a.textContent = labelFor(el.id); li.appendChild(a); errorList.appendChild(li);
+      });
+      errorSummary.style.display = 'block'; errorSummary.focus();
+      return false;
+    }
+    return true;
+  }
+  function line(label, value) { return label + '\n' + (value || '[not completed]') + '\n'; }
   function buildOutput() {
-    const d = collect();
-    const now = new Date().toLocaleString();
-    const title = d.caseTitle || d.caseChoice || 'The Missing Assignments';
     return [
-      'Chapter 3 Workbook Output Card — Field Scan and SAGE',
-      'Generated: ' + now,
-      d.studentName ? 'Name/initials: ' + d.studentName : 'Name/initials: [optional/not provided]',
-      'Case: ' + title,
+      'Chapter 3 Workbook Output Card — Seeing the Field, Seeing Clearly',
       '',
-      line('1. First map / quick reading:', d.firstMap),
-      line('2. Ethical concern:', d.ethicalConcern),
-      line('3. Immediate situation:', d.situation),
-      line('4. Wider field:', d.field),
-      line('5. Threads:', d.threadsList),
-      line('6. Cross-effect:', d.crossEffect),
-      line('7. Capacity barrier or constraint:', d.capacityBarrier),
-      line('8. Support, tool, route, or condition that would help:', d.capacitySupport),
-      '9. SAGE',
-      'See: ' + (d.sageSee || '[not completed]'),
-      'Analyze: ' + (d.sageAnalyze || '[not completed]'),
-      'Generate: ' + (d.sageGenerate || '[not completed]'),
-      'Engage: ' + (d.sageEngage || '[not completed]'),
+      'SAGE Applied to Boisjoly',
+      line('See — what seeing clearly required:', valueOf('see_pattern')),
+      line('Analyze — Kant\'s rule applied:', valueOf('analyze_kant')),
+      line('Generate — why more than one option matters:', valueOf('generate_options')),
+      line('Engage — why the second act was harder:', valueOf('engage_second')),
+      line('Ought Implies Can — why this is not a failure of the method:', valueOf('ought_implies')),
       '',
-      line('10. Where responsibility still remains:', d.responsibilityRemains),
-      line('11. What still cannot be concluded:', d.cannotConclude),
-      line('12. Repair route:', d.repairRoute),
-      line('13. Small but real next step:', d.smallNextStep),
-      'Closing question: What field is shaping action, and what repair route could make responsible action more possible?'
+      'Your Own Field',
+      line('First reaction (before the Field Scan):', valueOf('field_first')),
+      '',
+      'The Field Scan',
+      line('1. What it rewards:', valueOf('fs1')),
+      line('2. What it punishes:', valueOf('fs2')),
+      line('3. Where your effort goes:', valueOf('fs3')),
+      line('4. Who sustains you (BioBond):', valueOf('fs4')),
+      '5. Suppression gap: ' + (valueOf('fs5_rating') || '[not rated]') + '/10',
+      valueOf('fs5_explain') || '[not completed]',
+      line('6. One next move:', valueOf('fs6')),
+      '',
+      line('Final answer (after the Field Scan):', valueOf('field_final')),
+      line('Revision Check — what actually changed:', valueOf('revision_check')),
+      '',
+      'Optional Journal reference: ' + (journalRef.checked ? 'Yes' : 'No')
     ].join('\n');
   }
-
-  function generateOutput() {
-    const progress = updateProgress();
-    outputText.value = buildOutput();
-    saveDraft();
-    completeMsg.hidden = progress.done !== progress.total;
-    if (progress.done !== progress.total) {
-      alert('Output Card generated. Some required fields are still incomplete: ' + progress.done + ' of ' + progress.total + ' complete.');
-    }
-  }
-
-  async function copyOutput() {
-    if (!outputText.value.trim()) generateOutput();
-    try {
-      await navigator.clipboard.writeText(outputText.value);
-      alert('Output Card copied.');
-    } catch (err) {
-      outputText.select();
-      document.execCommand('copy');
-      alert('Output Card selected/copied if your browser allows it.');
-    }
-  }
-
   function download(filename, text) {
-    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    const a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
   }
-
-  function downloadOutput() {
-    if (!outputText.value.trim()) generateOutput();
-    download('chapter-3-field-scan-sage-output-card.txt', outputText.value);
-  }
-
   function worksheetText() {
     return [
-      'Chapter 3 Workbook v1.0 — Field Scan and SAGE Workbook',
+      'Chapter 3 Workbook Worksheet v2.0 — Seeing the Field, Seeing Clearly',
       '',
-      'Privacy: Use the provided case, a fictional example, a public example, a historical example, a composite example, or a low-stakes personal example. Do not disclose private, identifying, or sensitive information.',
+      'SAGE applied to Boisjoly\'s full case (Jan 1985 flight, July 1985 memo, Jan 1986 launch, and the later Rogers Commission testimony):',
+      '1. See — what did seeing clearly require here?',
+      '2. Analyze — apply Kant\'s Humanity Formula to "take off your engineering hat."',
+      '3. Generate — why does generating more than one option matter?',
+      '4. Engage — why was the testimony months later a harder act than the original recommendation?',
       '',
-      '1. First map / quick reading:',
+      'Ought Implies Can — using the Spring 2020 ICU nurse research, why is extreme depletion not a failure of SAGE as a method?',
       '',
-      '2. Ethical concern:',
+      '7. STOP — before the Field Scan: name the field of your life under the most pressure, and your first reaction. Do not revise this after moving on.',
       '',
-      '3. Immediate situation:',
+      'The Field Scan:',
+      '1. What does this field actually reward?',
+      '2. What does it punish or make costly?',
+      '3. Where does your effort actually go?',
+      '4. Who or what sustains you here (a real BioBond source)?',
+      '5. Suppression gap — rate 1-10 and explain.',
+      '6. What is one next move?',
       '',
-      '4. Wider field:',
+      '9. STOP — after the Field Scan: your final answer.',
       '',
-      '5. Threads:',
+      '10. Revision Check — what specifically changed? If nothing changed, say so honestly.',
       '',
-      '6. Cross-effect:',
-      '',
-      '7. Capacity barrier or constraint:',
-      '',
-      '8. Support, tool, route, or condition that would help:',
-      '',
-      '9. SAGE',
-      'See:',
-      'Analyze:',
-      'Generate:',
-      'Engage:',
-      '',
-      '10. Where responsibility still remains:',
-      '',
-      '11. What still cannot be concluded:',
-      '',
-      '12. Repair route:',
-      '',
-      '13. Small but real next step:',
-      ''
+      'Optional: note here if you explored this further in your Personal Ethics Journal (not graded).'
     ].join('\n');
   }
-
-  function downloadWorksheet() {
-    download('chapter-3-field-scan-sage-blank-worksheet.txt', worksheetText());
-  }
-
-  fields.forEach(el => {
-    el.addEventListener('input', () => { updateProgress(); saveDraft(); });
-    el.addEventListener('change', () => { updateProgress(); saveDraft(); });
-  });
+  document.addEventListener('input', e => { if (allFields.includes(e.target)) { updateProgress(); saveDraft(); } });
+  document.addEventListener('change', e => { if (allFields.includes(e.target)) { updateProgress(); saveDraft(); } });
   document.getElementById('saveBtn').addEventListener('click', () => { saveDraft(); alert('Draft saved in this browser.'); });
-  document.getElementById('clearBtn').addEventListener('click', clearDraft);
-  document.getElementById('generateBtn').addEventListener('click', generateOutput);
-  document.getElementById('copyBtn').addEventListener('click', copyOutput);
-  document.getElementById('downloadBtn').addEventListener('click', downloadOutput);
-  document.getElementById('worksheetBtn').addEventListener('click', downloadWorksheet);
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (!confirm('Clear this saved Chapter 3 draft from this browser?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    allFields.forEach(el => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    outputText.value = ''; completeMsg.hidden = true; clearErrors(); updateProgress();
+  });
+  document.getElementById('generateBtn').addEventListener('click', () => {
+    if (!validate()) return;
+    outputText.value = buildOutput();
+    completeMsg.hidden = false;
+    saveDraft();
+  });
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    if (!outputText.value.trim()) outputText.value = buildOutput();
+    try { await navigator.clipboard.writeText(outputText.value); alert('Output Card copied.'); }
+    catch(e) { outputText.select(); document.execCommand('copy'); alert('Output Card selected/copied.'); }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    if (!outputText.value.trim()) outputText.value = buildOutput();
+    download('chapter_3_output_card.txt', outputText.value);
+  });
+  document.getElementById('downloadWorksheet').addEventListener('click', () => {
+    download('chapter_3_workbook_worksheet.txt', worksheetText());
+  });
   loadDraft();
   updateProgress();
 }());
