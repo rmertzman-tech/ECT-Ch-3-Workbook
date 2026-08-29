@@ -2,7 +2,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chapter 3 Workbook v2.0 — Seeing the Field, Seeing Clearly</title>
+  <title>Chapter 3 Workbook v2.1 — Seeing the Field, Seeing Clearly</title>
   <meta name="description" content="Accessible Chapter 3 workbook rebuilt on the finalized chapter text: SAGE applied to Boisjoly, ought implies can, the real six-question Field Scan, and the process trail.">
   <style>
     :root {
@@ -46,6 +46,8 @@
     .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     label { display:block; font-weight:800; margin:14px 0 6px; color:#2f2a24; }
     .hint { color:var(--muted); font-size:.92rem; margin-top:-3px; }
+    .response-hint { margin:8px 0 0; padding:10px 12px; background:#eef4ea; border:1px solid #c9d6bf; border-left:4px solid var(--accent-dark); border-radius:10px; font-size:.9rem; color:#3a4433; }
+    .response-hint strong { color:var(--accent-dark); }
     textarea, select { width:100%; font:inherit; color:var(--ink); background:#fffdf8; border:1px solid #bfb7a8; border-radius:12px; padding:10px 12px; }
     textarea { min-height:94px; resize:vertical; }
     textarea:focus, select:focus, button:focus { outline:3px solid #455f3e; outline-offset:2px; }
@@ -74,7 +76,7 @@
 <header>
   <div class="wrap hero">
     <div class="hero-card">
-      <div class="eyebrow">Ethics and Critical Thinking · Chapter 3 Workbook · v2.0</div>
+      <div class="eyebrow">Ethics and Critical Thinking · Chapter 3 Workbook · v2.1</div>
       <h1>Seeing the Field, Seeing Clearly</h1>
       <p class="tagline"><strong>SAGE applied to Boisjoly's full case, ought implies can, and the six-question Field Scan</strong> — with a genuine process trail.</p>
       <div class="pill-row">
@@ -97,7 +99,7 @@
     <div class="progress-box">
       <strong>Progress</strong>
       <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
-      <div id="progressText" class="small">0 of 17 required responses completed.</div>
+      <div id="progressText" class="small">0 of 16 required responses completed.</div>
       <ol class="toc">
         <li><a href="#arrive">1. Arrive</a></li>
         <li><a href="#see">2. See — Boisjoly, in Full</a></li>
@@ -130,6 +132,12 @@
         <label for="privacyAck">I understand this workbook is for practicing the chapter's skills, not for disclosing private information.</label>
       </div>
       <p class="error-inline" id="privacyAck_error">Please check this box before continuing.</p>
+      <div class="callout" aria-labelledby="guidance-heading">
+        <h3 id="guidance-heading">Before You Start Typing</h3>
+        <p>The boxes in this workbook are graded responses, not a warm-up. A thin answer restates the obvious. A full answer names something specific and traceable, not a general truth that could apply to almost anything.</p>
+        <p>For example: asked why a car wouldn't start, a thin answer says "it had a problem with the engine." A full answer says "the battery terminals were corroded enough that the starter motor couldn't draw the current it needed." Both are about the same length. Only one of them could actually be checked against what happened.</p>
+        <p>Each prompt below has a short note under it naming the specific shortcut a rushed answer tends to take on that exact question. Read it before you write, not after you get your grade back.</p>
+      </div>
     </section>
 
     <section id="see">
@@ -142,7 +150,8 @@
       </div>
       <label for="see_pattern">Prompt 2.1 — What did seeing clearly require here?</label>
       <p class="hint">Boisjoly saw the danger accumulate for six months before the night everyone remembers. What does that tell you about what "seeing" actually means in this method?</p>
-      <textarea id="see_pattern" data-required="true" aria-describedby="see_pattern_error"></textarea>
+      <p class="response-hint" id="see_pattern_rhint"><strong>Watch for:</strong> writing that seeing clearly "means paying attention" or "noticing warning signs" — that's a dictionary definition, not an answer grounded in this case. A full answer names what it took for seeing here to stretch across six months instead of one night, and what that implies about seeing as an ongoing practice rather than a single moment of awareness.</p>
+      <textarea id="see_pattern" data-required="true" aria-describedby="see_pattern_error see_pattern_rhint"></textarea>
       <p class="error-inline" id="see_pattern_error">This still needs a response.</p>
     </section>
 
@@ -154,7 +163,8 @@
       </div>
       <label for="analyze_kant">Prompt 3.1 — Apply Kant's rule directly</label>
       <p class="hint">Why does Kant's Humanity Formula say this specific request should never have been made?</p>
-      <textarea id="analyze_kant" data-required="true" aria-describedby="analyze_kant_error"></textarea>
+      <p class="response-hint" id="analyze_kant_rhint"><strong>Watch for:</strong> restating the Humanity Formula itself — "you shouldn't treat people as a means" — without saying what was actually being used as a means here. A full answer names specifically whose judgment, and whose safety, the schedule was being allowed to override.</p>
+      <textarea id="analyze_kant" data-required="true" aria-describedby="analyze_kant_error analyze_kant_rhint"></textarea>
       <p class="error-inline" id="analyze_kant_error">This still needs a response.</p>
     </section>
 
@@ -164,7 +174,8 @@
       <p>Real options existed for someone in Boisjoly's position that night: escalate further up the chain, refuse to sign off personally, request a formal dissent be recorded, go outside the organization entirely.</p>
       <label for="generate_options">Prompt 4.1 — Why does generating more than one option matter?</label>
       <p class="hint">Not which option is best — why does the habit of generating several, rather than stopping at the first, matter on its own?</p>
-      <textarea id="generate_options" data-required="true" aria-describedby="generate_options_error"></textarea>
+      <p class="response-hint" id="generate_options_rhint"><strong>Watch for:</strong> picking one of the four options listed above and arguing it was the right one — that answers a different question. This prompt is about the value of having several options on the table before any one of them is chosen.</p>
+      <textarea id="generate_options" data-required="true" aria-describedby="generate_options_error generate_options_rhint"></textarea>
       <p class="error-inline" id="generate_options_error">This still needs a response.</p>
     </section>
 
@@ -176,7 +187,8 @@
       </div>
       <label for="engage_second">Prompt 5.1 — Why was the second act of Engage the harder one?</label>
       <p class="hint">The recommendation was made under pressure, with something real still to prevent. What made the testimony, months later, a genuinely harder act of Engage?</p>
-      <textarea id="engage_second" data-required="true" aria-describedby="engage_second_error"></textarea>
+      <p class="response-hint" id="engage_second_rhint"><strong>Watch for:</strong> an answer like "it was after the tragedy, so it was more emotional" — that names a mood, not a mechanism. A full answer names what the testimony actually cost Boisjoly that the original recommendation didn't, and why that cost only arrived with time.</p>
+      <textarea id="engage_second" data-required="true" aria-describedby="engage_second_error engage_second_rhint"></textarea>
       <p class="error-inline" id="engage_second_error">This still needs a response.</p>
     </section>
 
@@ -188,7 +200,8 @@
       </div>
       <label for="ought_implies">Prompt 6.1 — Why isn't this a failure of SAGE as a method?</label>
       <p class="hint">A nurse in this situation cannot fairly be expected to run a complete SAGE analysis in every impossible moment. Why not, and what does that mean for how you judge her?</p>
-      <textarea id="ought_implies" data-required="true" aria-describedby="ought_implies_error"></textarea>
+      <p class="response-hint" id="ought_implies_rhint"><strong>Watch for:</strong> restating the statistics — "because nurses were exhausted and traumatized" — without connecting that back to the actual claim being tested. A full answer explains why judging her by this standard requires that the conditions for meeting it were actually available to her.</p>
+      <textarea id="ought_implies" data-required="true" aria-describedby="ought_implies_error ought_implies_rhint"></textarea>
       <p class="error-inline" id="ought_implies_error">This still needs a response.</p>
     </section>
 
@@ -200,7 +213,8 @@
         <p>Which area of your life — work or school, family, money, health, meaning, or community — feels most under pressure right now? Before you run the Field Scan, write your gut sense of why, in a few sentences. Don't organize it yet. Once you move on, don't come back and revise this.</p>
       </div>
       <label for="field_first">Prompt 7.1 — Your field and first reaction</label>
-      <textarea id="field_first" data-required="true" aria-describedby="field_first_error"></textarea>
+      <p class="response-hint" id="field_first_rhint"><strong>Watch for:</strong> naming a broad category like "work" or "money" with no specific reason attached, or writing something that already sounds fully reasoned and resolved. A genuine first reaction is short, specific enough to recognize later, and hasn't defended itself yet.</p>
+      <textarea id="field_first" data-required="true" aria-describedby="field_first_error field_first_rhint"></textarea>
       <p class="error-inline" id="field_first_error">This still needs a response.</p>
     </section>
 
@@ -209,40 +223,47 @@
       <h2>Six questions, for the field you named</h2>
       <label for="fs1">1. What does this field actually reward?</label>
       <p class="hint">Not what it claims to value — what does it actually recognize and reward in practice?</p>
-      <textarea id="fs1" data-required="true" aria-describedby="fs1_error"></textarea>
+      <p class="response-hint" id="fs1_rhint"><strong>Watch for:</strong> naming the field's stated values — "hard work," "teamwork" — instead of what actually gets recognized in practice. If what you wrote could appear in that field's official mission statement, it's the claim, not the reward.</p>
+      <textarea id="fs1" data-required="true" aria-describedby="fs1_error fs1_rhint"></textarea>
       <p class="error-inline" id="fs1_error">This still needs a response.</p>
 
       <label for="fs2">2. What does it punish or make costly?</label>
-      <textarea id="fs2" data-required="true" aria-describedby="fs2_error"></textarea>
+      <p class="response-hint" id="fs2_rhint"><strong>Watch for:</strong> an answer general enough to fit almost any field — "mistakes are punished." Name a specific behavior this field makes costly, even one that is otherwise reasonable or honest.</p>
+      <textarea id="fs2" data-required="true" aria-describedby="fs2_error fs2_rhint"></textarea>
       <p class="error-inline" id="fs2_error">This still needs a response.</p>
 
       <label for="fs3">3. Where does your effort actually go?</label>
       <p class="hint">Does it reach something real, or get absorbed into compliance or appearance?</p>
-      <textarea id="fs3" data-required="true" aria-describedby="fs3_error"></textarea>
+      <p class="response-hint" id="fs3_rhint"><strong>Watch for:</strong> a general claim like "I work hard" that doesn't say where the work actually lands. A full answer traces a specific effort to where it actually ends up — a result, a person, a box being checked — not just that effort is being spent.</p>
+      <textarea id="fs3" data-required="true" aria-describedby="fs3_error fs3_rhint"></textarea>
       <p class="error-inline" id="fs3_error">This still needs a response.</p>
 
       <label for="fs4">4. Who or what sustains you here? (Name a real BioBond source.)</label>
-      <textarea id="fs4" data-required="true" aria-describedby="fs4_error"></textarea>
+      <p class="response-hint" id="fs4_rhint"><strong>Watch for:</strong> naming a general source of support — "my family" — without saying how it actually functions inside this specific field. A full answer names something concrete enough that you'd notice immediately if it were gone.</p>
+      <textarea id="fs4" data-required="true" aria-describedby="fs4_error fs4_rhint"></textarea>
       <p class="error-inline" id="fs4_error">This still needs a response.</p>
 
       <label for="fs5">5. What is your suppression gap in this field?</label>
+      <p class="response-hint" id="fs5_rating_rhint"><strong>Watch for:</strong> picking a safe middle number just to move on. You should be able to defend why it isn't one point higher or lower before you write the explanation next to it.</p>
       <div class="two">
         <div>
-          <select id="fs5_rating" data-required="true" aria-describedby="fs5_rating_error">
+          <select id="fs5_rating" data-required="true" aria-describedby="fs5_rating_error fs5_rating_rhint">
             <option value="">Rate 1–10</option>
             <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
           </select>
           <p class="error-inline" id="fs5_rating_error">Please choose a number.</p>
         </div>
         <div>
-          <textarea id="fs5_explain" data-required="true" placeholder="One sentence on what produces that number." aria-describedby="fs5_explain_error"></textarea>
+          <textarea id="fs5_explain" data-required="true" placeholder="One sentence on what produces that number." aria-describedby="fs5_explain_error fs5_explain_rhint"></textarea>
+          <p class="response-hint" id="fs5_explain_rhint"><strong>Watch for:</strong> a reason generic enough to explain almost any number in almost any field — "because it's stressful." Name the specific feature of this field that produces this exact number.</p>
           <p class="error-inline" id="fs5_explain_error">This still needs a response.</p>
         </div>
       </div>
 
       <label for="fs6">6. What is one next move?</label>
       <p class="hint">Not the perfect solution — the next small, real, reversible step.</p>
-      <textarea id="fs6" data-required="true" aria-describedby="fs6_error"></textarea>
+      <p class="response-hint" id="fs6_rhint"><strong>Watch for:</strong> a vague resolution like "I'll try to do better" — that's a mood, not a move. A full answer names something specific enough that you'd know by next week whether you'd actually done it.</p>
+      <textarea id="fs6" data-required="true" aria-describedby="fs6_error fs6_rhint"></textarea>
       <p class="error-inline" id="fs6_error">This still needs a response.</p>
     </section>
 
@@ -254,7 +275,8 @@
         <p>Having run the full Field Scan, has your understanding of why this field feels so pressured changed? Is the pressure coming from where you first assumed, or somewhere else?</p>
       </div>
       <label for="field_final">Prompt 9.1 — Your final answer</label>
-      <textarea id="field_final" data-required="true" aria-describedby="field_final_error"></textarea>
+      <p class="response-hint" id="field_final_rhint"><strong>Watch for:</strong> restating your Section 7 first reaction with more confidence — that isn't a final answer. Say specifically whether the Field Scan moved where the pressure is actually coming from.</p>
+      <textarea id="field_final" data-required="true" aria-describedby="field_final_error field_final_rhint"></textarea>
       <p class="error-inline" id="field_final_error">This still needs a response.</p>
     </section>
 
@@ -263,7 +285,8 @@
       <h2>What actually changed?</h2>
       <label for="revision_check">Prompt 10.1 — Compare your first reaction to your final answer</label>
       <p class="hint">Name one specific, concrete thing that changed. If nothing changed, say so honestly and explain why your first reaction already held up under the full Field Scan.</p>
-      <textarea id="revision_check" data-required="true" aria-describedby="revision_check_error"></textarea>
+      <p class="response-hint" id="revision_check_rhint"><strong>Watch for:</strong> writing "nothing changed" and stopping there. That's an allowed outcome, but only when you explain specifically why your first reaction survived being tested against all six Field Scan questions, not just assert that it did.</p>
+      <textarea id="revision_check" data-required="true" aria-describedby="revision_check_error revision_check_rhint"></textarea>
       <p class="error-inline" id="revision_check_error">This still needs a response.</p>
       <div class="checkline">
         <input type="checkbox" id="journalRef">
@@ -290,7 +313,7 @@
     </section>
   </main>
 </div>
-<footer>Chapter 3 Workbook v2.0 · Ethics and Critical Thinking · Local-only HTML, no data leaves this page.</footer>
+<footer>Chapter 3 Workbook v2.1 · Ethics and Critical Thinking · Local-only HTML, no data leaves this page.</footer>
 <script>
 (function() {
   'use strict';
@@ -393,7 +416,7 @@
   }
   function worksheetText() {
     return [
-      'Chapter 3 Workbook Worksheet v2.0 — Seeing the Field, Seeing Clearly',
+      'Chapter 3 Workbook Worksheet v2.1 — Seeing the Field, Seeing Clearly',
       '',
       'SAGE applied to Boisjoly\'s full case (Jan 1985 flight, July 1985 memo, Jan 1986 launch, and the later Rogers Commission testimony):',
       '1. See — what did seeing clearly require here?',
